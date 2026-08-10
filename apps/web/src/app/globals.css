@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Rollentz theme system — 4 themes, all sharing the same token names so every
+  component just uses text-text / bg-surface / border-border etc. and never
+  branches on which theme is active. Switching themes is one attribute swap
+  on <html data-theme="...">.
+
+  - "light"    (Day)      — clean product-console daylight mode
+  - "dark"     (Night)    — low-glare default for long dashboard sessions
+  - "terminal" (Terminal) — high-contrast dev-console green-on-black
+  - "amber"    (Amber)    — warm console tone, echoes an amber "in progress"
+                             rollout state
+*/
+
+:root,
+[data-theme="light"] {
+  --color-bg: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-surface-alt: #eef1f5;
+  --color-text: #10131a;
+  --color-text-muted: #5b6472;
+  --color-border: #dee3ea;
+  --color-primary: #5b4cf0;
+  --color-primary-foreground: #ffffff;
+  --color-accent: #14b8a6;
+  --color-warning: #f5a524;
+  --color-danger: #e5484d;
+}
+
+[data-theme="dark"] {
+  --color-bg: #0b0d12;
+  --color-surface: #12151c;
+  --color-surface-alt: #1a1e27;
+  --color-text: #edeff3;
+  --color-text-muted: #8a93a3;
+  --color-border: #262b36;
+  --color-primary: #7c6cff;
+  --color-primary-foreground: #0b0d12;
+  --color-accent: #2dd4bf;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+}
+
+[data-theme="terminal"] {
+  --color-bg: #050807;
+  --color-surface: #0b120d;
+  --color-surface-alt: #101b13;
+  --color-text: #c9ffda;
+  --color-text-muted: #5fae7a;
+  --color-border: #1e3324;
+  --color-primary: #39ff88;
+  --color-primary-foreground: #04150a;
+  --color-accent: #00e5ff;
+  --color-warning: #ffd166;
+  --color-danger: #ff5c7a;
+}
+
+[data-theme="amber"] {
+  --color-bg: #1b140b;
+  --color-surface: #241b0f;
+  --color-surface-alt: #2e2313;
+  --color-text: #fdf3e2;
+  --color-text-muted: #c9a97a;
+  --color-border: #3b2e18;
+  --color-primary: #f5a524;
+  --color-primary-foreground: #1b140b;
+  --color-accent: #ff7a45;
+  --color-warning: #ffd166;
+  --color-danger: #ff5c5c;
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+html {
+  color-scheme: light;
+}
+html[data-theme="dark"],
+html[data-theme="terminal"],
+html[data-theme="amber"] {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Respect reduced-motion preferences site-wide. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Visible keyboard focus everywhere — never suppressed. */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+@keyframes rollentz-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rollentz-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

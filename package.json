@@ -1,0 +1,24 @@
+{
+  "name": "rollentz",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:auth": "npm run dev --workspace=auth-service",
+    "dev:admin": "npm run dev --workspace=admin-service",
+    "dev:core": "npm run dev --workspace=core-service",
+    "dev:web": "npm run dev --workspace=web",
+    "db:generate": "npm run generate --workspace=@rollentz/db",
+    "db:migrate": "npm run migrate:dev --workspace=@rollentz/db",
+    "db:seed": "npm run seed --workspace=@rollentz/db"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.2"
+  }
+}

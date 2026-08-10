@@ -1,0 +1,12 @@
+# These files and folders don't need to be copied into the Docker
+# image. Skipping them makes builds faster and the image smaller.
+
+node_modules
+.next
+.git
+.env
+.env.local
+npm-debug.log
+README.md
+docs
+k8s
